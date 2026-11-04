@@ -36,11 +36,14 @@ public class Movie {
     private String cast;
     private int releaseYear;
     private double rating;
-    private String thumbnailIUrl;
+    private String thumbnailUrl;
     private int durationMinutes;
 
     // S3 key for the video file
     private String videoKey;
+
+    // HLS master playlist URL for streaming
+    private String hlsUrl;
 
     // Status of video processing
     @Enumerated(EnumType.STRING)
