@@ -15,7 +15,7 @@ public class VideoUploadedEvent {
     private String movieId;
     private String videoKey;
     private String bucketName;
-    private String originalFilename;
+    private String originalFileName;
     private long fileSizeBytes;
 
 }

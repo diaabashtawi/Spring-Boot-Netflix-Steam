@@ -4,6 +4,7 @@ package org.bakheet.encoding.service;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.bakheet.encoding.event.VideoEncodedEvent;
+import org.bakheet.encoding.event.VideoUploadedEvent;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Service;
@@ -59,7 +60,7 @@ public class EncodingService {
      * 5. Upload all encoded files back to S3
      * 6. Publish VideoEncodedEvent to Kafka
      */
-    public void encodeVideo(VideoEncodedEvent event){
+    public void encodeVideo(VideoUploadedEvent event){
         log.info("Starting encoding pipeline for movie: {}", event.getMovieId());
 
         // Create temp directory for this encoding job
