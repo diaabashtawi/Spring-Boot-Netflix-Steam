@@ -11,7 +11,7 @@ spring:
       group-id: streaming-service-group
       auto-offset-reset: earliest
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
       properties:
         spring:
           json:
@@ -22,21 +22,21 @@ spring:
                 headers: false
             value:
               default:
-                type: com.netflix.streamingservice.event.VideoEncodedEvent
+                type: org.bakheet.streaming.event.VideoEncodedEvent
 
 server:
   port: 8084
 
 
-# AWS Configuration
+# AWS Configuration — supplied via environment variables (see .env.example)
 aws:
-  access-key:
-  secret-key:
-  region:
+  access-key: ${AWS_ACCESS_KEY}
+  secret-key: ${AWS_SECRET_KEY}
+  region: ${AWS_REGION:eu-north-1}
   s3:
-    bucket-name:
+    bucket-name: ${AWS_S3_BUCKET_NAME}
     # Presigned URL expiry in minutes
-    presigned-url-expiry: 60
+    presigned-url-expiry: ${PRESIGNED_URL_EXPIRY_MINUTES:60}
 
 management:
   endpoints:

@@ -11,10 +11,8 @@ import lombok.Setter;
 @AllArgsConstructor
 @NoArgsConstructor
 public class StreamingResponse {
-
     private String movieId;
     private String streamingUrl;      // Presigned HLS master playlist URL
     private String quality;           // Available qualities
     private long expiresInMinutes;    // URL expiry time
-
 }

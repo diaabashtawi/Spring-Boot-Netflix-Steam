@@ -11,8 +11,9 @@ public class CorsConfig {
     @Bean
     public WebMvcConfigurer corsConfigurer() {
         return new WebMvcConfigurer() {
+            @Override
             public void addCorsMappings(CorsRegistry registry) {
-                registry.addMapping("/**")
+                registry.addMapping("/api/**")
                         .allowedOriginPatterns("*") // ← handles all origins including null
                         .allowedMethods("GET", "HEAD")
                         .allowedHeaders("*");

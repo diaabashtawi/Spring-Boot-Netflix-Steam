@@ -15,7 +15,6 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 @NoArgsConstructor
 public class MovieResponse {
-
     private String id;
     private String title;
     private String description;
@@ -31,3 +30,4 @@ public class MovieResponse {
     private String hlsUrl;
     private LocalDateTime createdAt;
 }
+

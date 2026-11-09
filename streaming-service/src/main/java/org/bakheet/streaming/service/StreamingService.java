@@ -105,6 +105,17 @@ public class StreamingService {
         log.info("Getting signed playlist for movie: {} path: {}",
                 movieId, playlistPath);
 
+        // Security: only allow playlists that belong to this movie.
+        // Without this check, any caller could read arbitrary objects from the
+        // bucket (path traversal / arbitrary S3 key access).
+        String movieEncodedPrefix = "encoded/" + movieId + "/";
+        if (playlistPath == null
+                || !playlistPath.startsWith(movieEncodedPrefix)
+                || playlistPath.contains("..")
+                || playlistPath.contains("\\")) {
+            throw new IllegalArgumentException("Invalid playlist path");
+        }
+
         // Get base path for this playlist
         String basePath = playlistPath.substring(0,
                 playlistPath.lastIndexOf("/") + 1);

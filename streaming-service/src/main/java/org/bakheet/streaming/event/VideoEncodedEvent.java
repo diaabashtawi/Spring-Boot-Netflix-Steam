@@ -11,7 +11,6 @@ import lombok.Setter;
 @AllArgsConstructor
 @NoArgsConstructor
 public class VideoEncodedEvent {
-
     private String movieId;
     private String hlsUrl;
     private String masterPlaylistKey;

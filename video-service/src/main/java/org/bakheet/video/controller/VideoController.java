@@ -4,6 +4,7 @@ package org.bakheet.video.controller;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.bakheet.video.service.VideoService;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -24,10 +25,11 @@ public class VideoController {
      * <p>
      * POST /api/v1/videos/upload/{movieId}
      */
-    @PostMapping("/upload/{movieId}")
+    @PostMapping(value = "/upload/{movieId}",
+            consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<String> uploadVideo(
             @PathVariable String movieId,
-            @RequestParam("file") MultipartFile file) throws IOException {
+            @RequestParam("file") MultipartFile file) {
 
         log.info("Video upload request for movie: {} file size: {}MB",
                 movieId, file.getSize() / (1024 * 1024));
@@ -36,11 +38,19 @@ public class VideoController {
             return ResponseEntity.badRequest().body("File is empty");
         }
 
-        String videoKey = videoService.uploadVideo(movieId, file);
+        try {
+            String videoKey = videoService.uploadVideo(movieId, file);
 
-        return ResponseEntity.ok(
-                "Video uploaded successfully! Key: " + videoKey +
-                        " — Encoding started automatically via Kafka"
-        );
+            return ResponseEntity.ok(
+                    "Video uploaded successfully! Key: " + videoKey +
+                            " — Encoding started automatically via Kafka"
+            );
+        } catch (IllegalArgumentException ex) {
+            return ResponseEntity.badRequest().body(ex.getMessage());
+        } catch (IOException ex) {
+            log.error("Failed to upload video for movie: {}", movieId, ex);
+            return ResponseEntity.internalServerError()
+                    .body("Failed to upload video: " + ex.getMessage());
+        }
     }
 }

@@ -1,9 +1,11 @@
 package org.bakheet.content.dto;
 
 
+import jakarta.validation.constraints.DecimalMax;
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -11,7 +13,6 @@ import org.bakheet.content.model.Genre;
 
 @Getter
 @Setter
-@AllArgsConstructor
 @NoArgsConstructor
 public class MovieRequest {
 
@@ -25,8 +26,22 @@ public class MovieRequest {
 
     private String director;
     private String cast;
-    private int releaseYear;
-    private double rating;
+
+    @Min(value = 1888, message = "Release year must be a valid year.")
+    private Integer releaseYear;
+
+    @DecimalMin(value = "0.0", message = "Rating cannot be negative.")
+    @DecimalMax(value = "10.0", message = "Rating cannot be greater than 10.")
+    private Double rating;
+
     private String thumbnailUrl;
-    private int durationMinutes;
+
+    @Min(value = 0, message = "Duration cannot be negative.")
+    private Integer durationMinutes;
+
+    // Optional: attach an already uploaded raw video (S3 key)
+    private String videoKey;
+
+    // Optional: attach an already encoded HLS master playlist URL
+    private String hlsUrl;
 }

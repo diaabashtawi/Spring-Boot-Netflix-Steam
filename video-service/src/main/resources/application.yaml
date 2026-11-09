@@ -5,7 +5,7 @@ spring:
     bootstrap-servers: localhost:9092
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
-      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
   servlet:
     multipart:
       max-file-size: 2GB
@@ -14,13 +14,13 @@ spring:
 server:
   port: 8082
 
-# AWS Configuration
+# AWS Configuration — supplied via environment variables (see .env.example)
 aws:
-  access-key: ${AWS_ACCESS_KEY:YOUR_AWS_ACCESS_KEY}
-  secret-key: ${AWS_SECRET_KEY:YOUR_AWS_SECRET_KEY}
-  region: ${AWS_REGION:YOUR_REGION}
+  access-key: ${AWS_ACCESS_KEY}
+  secret-key: ${AWS_SECRET_KEY}
+  region: ${AWS_REGION:eu-north-1}
   s3:
-    bucket-name: ${AWS_BUCKET_NAME:netflix-streaming-videos-082499810116-eu-north-1-an}
+    bucket-name: ${AWS_S3_BUCKET_NAME}
 
 management:
   endpoints:

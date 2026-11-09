@@ -7,7 +7,7 @@ spring:
       group-id: encoding-service-group
       auto-offset-reset: earliest
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JacksonJsonDeserializer
       properties:
         spring:
           json:
@@ -18,21 +18,21 @@ spring:
                 headers: false
             value:
               default:
-                type: com.netflix.encodingservice.event.VideoUploadedEvent
+                type: org.bakheet.encoding.event.VideoUploadedEvent
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
-      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
 
 server:
   port: 8083
 
-# AWS Configuration
+# AWS Configuration — supplied via environment variables (see .env.example)
 aws:
-  access-key: ${AWS_ACCESS_KEY:YOUR_AWS_ACCESS_KEY}
-  secret-key: ${AWS_SECRET_KEY:YOUR_AWS_SECRET_KEY}
-  region: ${AWS_REGION:YOUR_REGION}
+  access-key: ${AWS_ACCESS_KEY}
+  secret-key: ${AWS_SECRET_KEY}
+  region: ${AWS_REGION:eu-north-1}
   s3:
-    bucket-name: ${AWS_BUCKET_NAME:netflix-streaming-videos-082499810116-eu-north-1-an}
+    bucket-name: ${AWS_S3_BUCKET_NAME}
 
 # FFmpeg Configuration
 ffmpeg:
@@ -40,7 +40,7 @@ ffmpeg:
 
 # Temp directory for encoding
 encoding:
-  temp-dir: ${TEMP_DIR:C:/temp/encoding}
+  temp-dir: ${ENCODING_TEMP_DIR:C:/temp/encoding}
 
 management:
   endpoints:

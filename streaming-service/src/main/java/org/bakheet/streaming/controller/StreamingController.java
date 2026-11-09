@@ -28,6 +28,8 @@ public class StreamingController {
             StreamingResponse response = streamingService
                     .getStreamingUrl(movieId);
             return ResponseEntity.ok(response);
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().build();
         } catch (RuntimeException e) {
             return ResponseEntity.notFound().build();
         }
@@ -46,11 +48,15 @@ public class StreamingController {
 
         log.info("Playlist request for movie: {} path: {}", movieId, path);
 
-        String signedPlaylist = streamingService
-                .getSignedPlaylist(movieId, path);
+        try {
+            String signedPlaylist = streamingService
+                    .getSignedPlaylist(movieId, path);
 
-        return ResponseEntity.ok()
-                .header("Content-Type", "application/x-mpegURL")
-                .body(signedPlaylist);
+            return ResponseEntity.ok()
+                    .header("Content-Type", "application/x-mpegURL")
+                    .body(signedPlaylist);
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().build();
+        }
     }
 }
